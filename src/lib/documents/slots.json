@@ -1,0 +1,24 @@
+{
+  "user_to_cist": [
+    { "slot_key": "logo", "label": "Company Logo", "kind": "logo", "source": "image1.png", "x": 31, "y": 23, "w": 164, "h": 51, "required": false },
+    { "slot_key": "fs", "label": "Tanda Tangan FS", "kind": "signature", "source": "image2.jpg", "x": 611, "y": 591, "w": 163, "h": 224, "required": true },
+    { "slot_key": "user", "label": "Tanda Tangan User", "kind": "signature", "source": "image2.jpg", "x": 941, "y": 600, "w": 161, "h": 224, "required": true }
+  ],
+  "user_to_user": [
+    { "slot_key": "logo", "label": "Company Logo", "kind": "logo", "source": "image1.png", "x": 31, "y": 23, "w": 164, "h": 51, "required": false },
+    { "slot_key": "fs_from", "label": "Tanda Tangan FS From", "kind": "signature", "source": "image2.jpg", "x": 33, "y": 485, "w": 163, "h": 227, "required": true },
+    { "slot_key": "user_from", "label": "Tanda Tangan User From", "kind": "signature", "source": "image10.png", "x": 275, "y": 513, "w": 395, "h": 231, "required": false },
+    { "slot_key": "fs_to", "label": "Tanda Tangan FS To", "kind": "signature", "source": "image2.jpg", "x": 693, "y": 492, "w": 163, "h": 227, "required": true },
+    { "slot_key": "user_to", "label": "Tanda Tangan User To", "kind": "signature", "source": "image10.png", "x": 1113, "y": 516, "w": 389, "h": 231, "required": false }
+  ],
+  "movement_to_cist": [
+    { "slot_key": "fs_cabang", "label": "Tanda Tangan FS Cabang", "kind": "signature", "source": "image2.jpg", "x": 73, "y": 556, "w": 205, "h": 240, "required": true },
+    { "slot_key": "user", "label": "Tanda Tangan User", "kind": "signature", "source": "image6.jpeg", "x": 264, "y": 578, "w": 205, "h": 164, "required": false }
+  ],
+  "bast_pengiriman": [
+    { "slot_key": "logo", "label": "Company Logo", "kind": "logo", "source": "image1.png", "x": 28, "y": 27, "w": 209, "h": 63, "required": false },
+    { "slot_key": "pic_asset_delivery", "label": "Tanda Tangan PIC Asset Delivery", "kind": "signature", "source": "image18.png", "x": 37, "y": 566, "w": 233, "h": 239, "required": true },
+    { "slot_key": "pic_warehouse", "label": "Tanda Tangan PIC Warehouse", "kind": "signature", "source": "image17.png", "x": 478, "y": 602, "w": 161, "h": 155, "required": true },
+    { "slot_key": "fs", "label": "Tanda Tangan FS", "kind": "signature", "source": "image2.jpg", "x": 786, "y": 589, "w": 162, "h": 231, "required": true }
+  ]
+}

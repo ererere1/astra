@@ -1,0 +1,163 @@
+[
+  {
+    "file": "hdphoto1.wdp",
+    "role": "photo",
+    "label": "hdphoto1.wdp",
+    "width": 0,
+    "height": 0
+  },
+  {
+    "file": "hdphoto2.wdp",
+    "role": "photo",
+    "label": "hdphoto2.wdp",
+    "width": 0,
+    "height": 0
+  },
+  {
+    "file": "hdphoto3.wdp",
+    "role": "photo",
+    "label": "hdphoto3.wdp",
+    "width": 0,
+    "height": 0
+  },
+  {
+    "file": "image1.png",
+    "role": "logo",
+    "label": "Astra logo",
+    "width": 276,
+    "height": 79
+  },
+  {
+    "file": "image10.png",
+    "role": "signature",
+    "label": "Signature (User)",
+    "width": 683,
+    "height": 384
+  },
+  {
+    "file": "image11.JPG",
+    "role": "letterhead",
+    "label": "Letterhead - UD Trucks",
+    "width": 511,
+    "height": 92
+  },
+  {
+    "file": "image12.png",
+    "role": "signature",
+    "label": "Signature (alternate)",
+    "width": 135,
+    "height": 277
+  },
+  {
+    "file": "image13.png",
+    "role": "letterhead",
+    "label": "Letterhead - Daihatsu Klaten",
+    "width": 866,
+    "height": 804
+  },
+  {
+    "file": "image14.jpeg",
+    "role": "photo",
+    "label": "Reference image",
+    "width": 171,
+    "height": 369
+  },
+  {
+    "file": "image15.jpeg",
+    "role": "photo",
+    "label": "Reference image",
+    "width": 693,
+    "height": 339
+  },
+  {
+    "file": "image16.png",
+    "role": "photo",
+    "label": "Reference image",
+    "width": 523,
+    "height": 343
+  },
+  {
+    "file": "image17.png",
+    "role": "signature",
+    "label": "Signature (PIC Warehouse)",
+    "width": 236,
+    "height": 217
+  },
+  {
+    "file": "image18.png",
+    "role": "signature",
+    "label": "Signature (PIC Asset Delivery)",
+    "width": 421,
+    "height": 409
+  },
+  {
+    "file": "image19.jpeg",
+    "role": "photo",
+    "label": "Reference image",
+    "width": 654,
+    "height": 553
+  },
+  {
+    "file": "image2.jpg",
+    "role": "signature",
+    "label": "Signature (FS)",
+    "width": 376,
+    "height": 376
+  },
+  {
+    "file": "image20.png",
+    "role": "letterhead",
+    "label": "Letterhead - Astra World",
+    "width": 881,
+    "height": 275
+  },
+  {
+    "file": "image3.png",
+    "role": "photo",
+    "label": "Reference image",
+    "width": 941,
+    "height": 1280
+  },
+  {
+    "file": "image4.JPG",
+    "role": "letterhead",
+    "label": "Letterhead - AstraWorld Semarang",
+    "width": 1654,
+    "height": 359
+  },
+  {
+    "file": "image5.JPG",
+    "role": "letterhead",
+    "label": "Letterhead - Astra International Semarang",
+    "width": 839,
+    "height": 189
+  },
+  {
+    "file": "image6.jpeg",
+    "role": "signature",
+    "label": "Signature (User / Movement)",
+    "width": 443,
+    "height": 310
+  },
+  {
+    "file": "image7.JPG",
+    "role": "letterhead",
+    "label": "Letterhead - Astra International Majapahit",
+    "width": 1574,
+    "height": 349
+  },
+  {
+    "file": "image8.jpg",
+    "role": "photo",
+    "label": "Reference image",
+    "width": 495,
+    "height": 789
+  },
+  {
+    "file": "image9.jpeg",
+    "role": "letterhead",
+    "label": "Letterhead - UD Trucks Semarang",
+    "width": 529,
+    "height": 123
+  }
+]

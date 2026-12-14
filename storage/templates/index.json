@@ -1,0 +1,248 @@
+[
+  {
+    "key": "user_to_cist",
+    "sheet": "user2asset",
+    "label": "BAST User to CIST",
+    "printArea": {
+      "minCol": 1,
+      "minRow": 1,
+      "maxCol": 8,
+      "maxRow": 46
+    },
+    "scale": 0.5,
+    "images": [
+      {
+        "file": "image1.png",
+        "x": 31.0,
+        "y": 22.57,
+        "w": 163.76,
+        "h": 51.43,
+        "cell": "B2",
+        "naturalW": 276,
+        "naturalH": 79
+      },
+      {
+        "file": "image2.jpg",
+        "x": 610.52,
+        "y": 590.99,
+        "w": 162.72,
+        "h": 224.07,
+        "cell": "E31",
+        "naturalW": 376,
+        "naturalH": 376
+      },
+      {
+        "file": "image7.JPG",
+        "x": 685.11,
+        "y": 682.26,
+        "w": 281.85,
+        "h": 79.42,
+        "cell": "F35",
+        "naturalW": 1574,
+        "naturalH": 349
+      },
+      {
+        "file": "image2.jpg",
+        "x": 941.15,
+        "y": 600.25,
+        "w": 160.8,
+        "h": 224.15,
+        "cell": "G31",
+        "naturalW": 376,
+        "naturalH": 376
+      }
+    ]
+  },
+  {
+    "key": "user_to_user",
+    "sheet": "usertouser",
+    "label": "BAST User to User",
+    "printArea": {
+      "minCol": 1,
+      "minRow": 1,
+      "maxCol": 8,
+      "maxRow": 40
+    },
+    "scale": 0.44,
+    "images": [
+      {
+        "file": "image1.png",
+        "x": 31.0,
+        "y": 22.57,
+        "w": 163.76,
+        "h": 51.43,
+        "cell": "B2",
+        "naturalW": 276,
+        "naturalH": 79
+      },
+      {
+        "file": "image2.jpg",
+        "x": 33.22,
+        "y": 485.11,
+        "w": 162.93,
+        "h": 227.21,
+        "cell": "B25",
+        "naturalW": 376,
+        "naturalH": 376
+      },
+      {
+        "file": "image9.jpeg",
+        "x": 213.4,
+        "y": 577.09,
+        "w": 370.26,
+        "h": 78.84,
+        "cell": "B30",
+        "naturalW": 529,
+        "naturalH": 123
+      },
+      {
+        "file": "image10.png",
+        "x": 1112.94,
+        "y": 516.08,
+        "w": 389.05,
+        "h": 230.72,
+        "cell": "G27",
+        "naturalW": 683,
+        "naturalH": 384
+      },
+      {
+        "file": "image2.jpg",
+        "x": 693.36,
+        "y": 492.14,
+        "w": 162.93,
+        "h": 227.1,
+        "cell": "F26",
+        "naturalW": 376,
+        "naturalH": 376
+      },
+      {
+        "file": "image10.png",
+        "x": 274.94,
+        "y": 512.85,
+        "w": 394.72,
+        "h": 230.72,
+        "cell": "C27",
+        "naturalW": 683,
+        "naturalH": 384
+      }
+    ]
+  },
+  {
+    "key": "movement_to_cist",
+    "sheet": "Sheet2",
+    "label": "Movement To CIST",
+    "printArea": {
+      "minCol": 2,
+      "minRow": 1,
+      "maxCol": 10,
+      "maxRow": 37
+    },
+    "scale": 0.4,
+    "images": [
+      {
+        "file": "image2.jpg",
+        "x": 73.0,
+        "y": 556.0,
+        "w": 205.0,
+        "h": 240.33,
+        "cell": "B27",
+        "naturalW": 376,
+        "naturalH": 376
+      },
+      {
+        "file": "image5.JPG",
+        "x": 134.75,
+        "y": 624.08,
+        "w": 278.48,
+        "h": 71.48,
+        "cell": "C31",
+        "naturalW": 839,
+        "naturalH": 189
+      },
+      {
+        "file": "image6.jpeg",
+        "x": 264.0,
+        "y": 577.67,
+        "w": 204.95,
+        "h": 164.03,
+        "cell": "D28",
+        "naturalW": 443,
+        "naturalH": 310
+      }
+    ]
+  },
+  {
+    "key": "bast_pengiriman",
+    "sheet": "AMB2Aset",
+    "label": "BAST Pengiriman",
+    "printArea": {
+      "minCol": 1,
+      "minRow": 1,
+      "maxCol": 8,
+      "maxRow": 41
+    },
+    "scale": 0.46,
+    "images": [
+      {
+        "file": "image3.png",
+        "x": 930.16,
+        "y": 471.8,
+        "w": 315.48,
+        "h": 481.37,
+        "cell": "G23",
+        "naturalW": 941,
+        "naturalH": 1280
+      },
+      {
+        "file": "image11.JPG",
+        "x": 871.95,
+        "y": 656.84,
+        "w": 356.69,
+        "h": 77.81,
+        "cell": "G33",
+        "naturalW": 511,
+        "naturalH": 92
+      },
+      {
+        "file": "image17.png",
+        "x": 478.25,
+        "y": 601.81,
+        "w": 161.43,
+        "h": 154.98,
+        "cell": "D30",
+        "naturalW": 236,
+        "naturalH": 217
+      },
+      {
+        "file": "image18.png",
+        "x": 36.76,
+        "y": 565.51,
+        "w": 233.33,
+        "h": 239.46,
+        "cell": "B28",
+        "naturalW": 421,
+        "naturalH": 409
+      },
+      {
+        "file": "image2.jpg",
+        "x": 786.16,
+        "y": 588.51,
+        "w": 162.06,
+        "h": 231.14,
+        "cell": "F29",
+        "naturalW": 376,
+        "naturalH": 376
+      },
+      {
+        "file": "image1.png",
+        "x": 27.64,
+        "y": 27.17,
+        "w": 209.28,
+        "h": 63.41,
+        "cell": "A2",
+        "naturalW": 276,
+        "naturalH": 79
+      }
+    ]
+  }
+]
