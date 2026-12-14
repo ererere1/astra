@@ -155,3 +155,57 @@ CREATE TABLE IF NOT EXISTS import_jobs (
   created_by INTEGER,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS astranet_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  external_message_id TEXT,
+  subject TEXT,
+  sender TEXT,
+  received_at TEXT,
+  message_hash TEXT NOT NULL,
+  raw_message TEXT NOT NULL,
+  extracted_data TEXT,
+  processing_status TEXT NOT NULL DEFAULT 'new',
+  error_message TEXT,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_astranet_messages_external
+  ON astranet_messages(external_message_id) WHERE external_message_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_astranet_messages_hash ON astranet_messages(message_hash);
+CREATE INDEX IF NOT EXISTS idx_astranet_messages_status ON astranet_messages(processing_status);
+CREATE INDEX IF NOT EXISTS idx_astranet_messages_created ON astranet_messages(created_at);
+
+CREATE TABLE IF NOT EXISTS monitoring_tickets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  message_id INTEGER REFERENCES astranet_messages(id) ON DELETE SET NULL,
+  reference_ticket TEXT NOT NULL,
+  problem TEXT,
+  device_problem TEXT,
+  tag_id TEXT,
+  tag_id_normalized TEXT,
+  asset_id INTEGER REFERENCES assets(id),
+  asset_number TEXT,
+  serial_number TEXT,
+  asset_description TEXT,
+  hostname TEXT,
+  email TEXT,
+  user_name TEXT,
+  fs_update TEXT,
+  note TEXT,
+  status TEXT NOT NULL DEFAULT 'draft',
+  match_status TEXT,
+  document_docx_path TEXT,
+  document_pdf_path TEXT,
+  document_html_path TEXT,
+  file_size INTEGER,
+  snapshot TEXT,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_monitoring_reference ON monitoring_tickets(reference_ticket);
+CREATE INDEX IF NOT EXISTS idx_monitoring_tag_norm ON monitoring_tickets(tag_id_normalized);
+CREATE INDEX IF NOT EXISTS idx_monitoring_message ON monitoring_tickets(message_id);
+CREATE INDEX IF NOT EXISTS idx_monitoring_created ON monitoring_tickets(created_at);

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Astranet Bridge</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; width: 360px; color: #111; background: #fff; }
+    .wrap { padding: 14px; }
+    h1 { font-size: 14px; margin: 0 0 4px; }
+    p { margin: 0 0 10px; font-size: 12px; color: #555; line-height: 1.4; }
+    label { display:block; font-size: 11px; margin: 10px 0 4px; color:#333; }
+    input, textarea { width: 100%; box-sizing: border-box; border: 1px solid #d4d4d4; border-radius: 8px; padding: 8px; font-size: 12px; }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display:flex; gap:8px; margin-top:10px; }
+    button { flex:1; border:1px solid #111; background:#111; color:#fff; border-radius:8px; padding:8px; font-size:12px; cursor:pointer; }
+    button.secondary { background:#fff; color:#111; border-color:#d4d4d4; }
+    .status { margin-top:10px; font-size:12px; padding:8px; border-radius:8px; background:#f5f5f5; color:#333; white-space:pre-wrap; }
+    .muted { color:#666; font-size:11px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ASTRA Astranet Bridge</h1>
+    <p>Kirim pesan/tiket dari halaman Astranet yang sedang dibuka ke aplikasi lokal. Tidak mengambil cookie/token.</p>
+
+    <label>App URL</label>
+    <input id="appUrl" placeholder="http://localhost:3000" />
+
+    <label>Bridge Key</label>
+    <input id="bridgeKey" placeholder="(dari halaman Astranet Inbox)" />
+
+    <label>Preview / Paste Manual (opsional)</label>
+    <textarea id="manualText" placeholder="Jika auto-read gagal, paste isi pesan di sini lalu kirim."></textarea>
+
+    <div class="row">
+      <button id="readBtn" class="secondary">Baca Halaman</button>
+      <button id="sendBtn">Kirim ke App</button>
+    </div>
+    <div class="row">
+      <button id="pingBtn" class="secondary">Test Koneksi</button>
+      <button id="saveBtn" class="secondary">Simpan</button>
+    </div>
+
+    <div id="status" class="status">Siap.</div>
+    <div class="muted">Gunakan di halaman https://astranet.astra.co.id/* setelah login. Hanya data yang terlihat/Anda pilih yang dikirim.</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

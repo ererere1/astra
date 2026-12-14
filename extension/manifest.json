@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ASTRA Astranet Inbox Bridge",
+  "version": "0.1.0",
+  "description": "Membaca pesan inbox Astranet yang dipilih user dan mengirimnya ke aplikasi ASTRA Asset Delivery lokal (tanpa mengambil cookie/token).",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://astranet.astra.co.id/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_title": "Astranet Inbox Bridge",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://astranet.astra.co.id/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
