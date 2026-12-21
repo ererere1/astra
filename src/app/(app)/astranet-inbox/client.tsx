@@ -13,11 +13,15 @@ type Extracted = {
   problem: string | null;
   deviceProblem: string | null;
   tagId: string | null;
+  tagCandidates?: string[];
+  tagSelectionRequired?: boolean;
   serial: string | null;
   referenceTicket: string | null;
   note: string | null;
   userHint: string | null;
   fsUpdateHint: string | null;
+  assetMatchStatus?: string | null;
+  extractionStatus?: string | null;
 } | null;
 
 type Message = {
@@ -27,6 +31,11 @@ type Message = {
   sender: string | null;
   receivedAt: string | null;
   rawMessage: string;
+  ticketNumber: string | null;
+  requestType: string | null;
+  requester: string | null;
+  ticketDate: string | null;
+  stepStatus: string | null;
   extractedData: Extracted;
   processingStatus: string;
   errorMessage: string | null;
@@ -96,7 +105,7 @@ export function AstranetInboxClient({ role, bridgeKey, initialMessages, initialT
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return messages;
-    return messages.filter((m) => [m.subject, m.sender, m.rawMessage, m.processingStatus, m.extractedData?.referenceTicket, m.extractedData?.tagId].filter(Boolean).some((v) => String(v).toLowerCase().includes(s)));
+    return messages.filter((m) => [m.subject, m.sender, m.rawMessage, m.processingStatus, m.ticketNumber, m.requestType, m.requester, m.extractedData?.referenceTicket, m.extractedData?.tagId].filter(Boolean).some((v) => String(v).toLowerCase().includes(s)));
   }, [messages, q]);
 
   async function api(path: string, init?: RequestInit) {
@@ -224,7 +233,8 @@ export function AstranetInboxClient({ role, bridgeKey, initialMessages, initialT
                 <li>Buka Astranet di Chrome dan login seperti biasa.</li>
                 <li>Install Chrome Extension dari folder <code>extension/</code> (Load unpacked).</li>
                 <li>Isi URL aplikasi lokal dan Bridge Key di extension.</li>
-                <li>Buka halaman inbox Astranet, pilih pesan, lalu klik “Kirim ke Aplikasi”.</li>
+                <li>Buka <code>/group/guest/check-inbox</code>, pilih Ticket Number, klik “Buka Detail Tiket”, lalu “Extract Ticket”.</li>
+                <li>Klik “Send to Local App”, lalu review/generate dokumen di halaman ini.</li>
               </ol>
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -265,9 +275,9 @@ export function AstranetInboxClient({ role, bridgeKey, initialMessages, initialT
                 <button key={m.id} type="button" onClick={() => { setSelectedId(m.id); if (m.extractedData) void loadDraft(m.id); }} className={`block w-full px-5 py-3 text-left hover:bg-neutral-50 ${selectedId === m.id ? "bg-neutral-50" : ""}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{m.subject || "(Tanpa subject)"}</p>
-                      <p className="truncate text-xs text-neutral-500">{m.sender || "Astranet"} · {m.receivedAt || m.createdAt}</p>
-                      <p className="mt-1 truncate text-xs text-neutral-400">{(m.extractedData?.referenceTicket ? `Ref: ${m.extractedData.referenceTicket} · ` : "") + (m.extractedData?.tagId || "")}</p>
+                      <p className="truncate text-sm font-medium">{m.ticketNumber || m.subject || "(Tanpa tiket)"}</p>
+                      <p className="truncate text-xs text-neutral-500">{[m.requestType, m.requester || m.sender, m.ticketDate || m.receivedAt].filter(Boolean).join(" · ") || m.createdAt}</p>
+                      <p className="mt-1 truncate text-xs text-neutral-400">{[m.stepStatus ? `Status: ${m.stepStatus}` : "", m.extractedData?.tagId ? `Tag: ${m.extractedData.tagId}` : "", m.extractedData?.serial ? `Serial: ${m.extractedData.serial}` : ""].filter(Boolean).join(" · ")}</p>
                     </div>
                     <Badge tone={statusTone(m.processingStatus)}>{m.processingStatus}</Badge>
                   </div>
@@ -294,6 +304,25 @@ export function AstranetInboxClient({ role, bridgeKey, initialMessages, initialT
                   </div>
                   <pre className="max-h-44 overflow-auto whitespace-pre-wrap text-xs text-neutral-700">{selected.rawMessage}</pre>
                 </div>
+
+                {selected.extractedData ? (
+                  <div className="rounded-lg border border-line bg-white p-3 text-xs">
+                    <p className="mb-2 font-medium text-neutral-800">Ringkasan Ekstraksi</p>
+                    <p className="text-neutral-600"><span className="font-medium">Problem Description:</span> <span className="whitespace-pre-wrap">{selected.extractedData.problem || "-"}</span></p>
+                    <p className="text-neutral-600"><span className="font-medium">Tag ID:</span> {selected.extractedData.tagId || "-"}</p>
+                    <p className="text-neutral-600"><span className="font-medium">Asset Match:</span> {selected.extractedData.assetMatchStatus || "-"}</p>
+                    <p className="text-neutral-600"><span className="font-medium">Serial Number:</span> {selected.extractedData.serial || "-"}</p>
+                    <p className="text-neutral-600"><span className="font-medium">Refer Tiket Problem:</span> {selected.extractedData.referenceTicket || "-"}</p>
+                    {!selected.extractedData.tagId ? (
+                      <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-amber-800">
+                        {selected.extractedData.tagCandidates && selected.extractedData.tagCandidates.length > 1
+                          ? `Beberapa kandidat Tag ID ditemukan: ${selected.extractedData.tagCandidates.join(", ")}. Pilih satu secara manual.`
+                          : "Tag ID tidak ditemukan pada Problem Description. Silakan periksa data secara manual."}
+                      </p>
+                    ) : null}
+                    {selected.extractedData.extractionStatus === "needs_review" ? <p className="mt-1 text-amber-700">Status: Needs Review</p> : null}
+                  </div>
+                ) : null}
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Field label="Refer Tiket Problem" required><Input value={draft.referenceTicket} onChange={(e) => setDraft({ ...draft, referenceTicket: e.target.value })} placeholder="0107260096996" /></Field>

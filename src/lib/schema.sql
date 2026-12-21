@@ -165,6 +165,13 @@ CREATE TABLE IF NOT EXISTS astranet_messages (
   message_hash TEXT NOT NULL,
   raw_message TEXT NOT NULL,
   extracted_data TEXT,
+  detail_data TEXT,
+  inbox_meta TEXT,
+  request_type TEXT,
+  requester TEXT,
+  ticket_number TEXT,
+  ticket_date TEXT,
+  step_status TEXT,
   processing_status TEXT NOT NULL DEFAULT 'new',
   error_message TEXT,
   created_by INTEGER REFERENCES users(id),
@@ -174,6 +181,7 @@ CREATE TABLE IF NOT EXISTS astranet_messages (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_astranet_messages_external
   ON astranet_messages(external_message_id) WHERE external_message_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_astranet_messages_hash ON astranet_messages(message_hash);
+CREATE INDEX IF NOT EXISTS idx_astranet_messages_ticket ON astranet_messages(ticket_number);
 CREATE INDEX IF NOT EXISTS idx_astranet_messages_status ON astranet_messages(processing_status);
 CREATE INDEX IF NOT EXISTS idx_astranet_messages_created ON astranet_messages(created_at);
 
@@ -209,3 +217,19 @@ CREATE INDEX IF NOT EXISTS idx_monitoring_reference ON monitoring_tickets(refere
 CREATE INDEX IF NOT EXISTS idx_monitoring_tag_norm ON monitoring_tickets(tag_id_normalized);
 CREATE INDEX IF NOT EXISTS idx_monitoring_message ON monitoring_tickets(message_id);
 CREATE INDEX IF NOT EXISTS idx_monitoring_created ON monitoring_tickets(created_at);
+
+CREATE TABLE IF NOT EXISTS netflow_snapshots (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL,
+  cache_key TEXT NOT NULL,
+  query TEXT,
+  group_id TEXT,
+  group_name TEXT,
+  payload TEXT NOT NULL,
+  item_count INTEGER NOT NULL DEFAULT 0,
+  source_url TEXT,
+  fetched_at TEXT NOT NULL DEFAULT (datetime('now')),
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_netflow_snapshots_kind_key ON netflow_snapshots(kind, cache_key);
+CREATE INDEX IF NOT EXISTS idx_netflow_snapshots_fetched ON netflow_snapshots(fetched_at);

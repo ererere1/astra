@@ -11,7 +11,9 @@
     "import": "tsx scripts/import-cli.ts",
     "templates": "tsx scripts/build-templates.ts",
     "signatures:nobg": ".venv/bin/python scripts/remove_signature_bg.py --db data/astra.db",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/test-astranet.ts && node scripts/test-astranet-reader-core.js",
+    "test:reader": "node scripts/test-astranet-reader-core.js"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

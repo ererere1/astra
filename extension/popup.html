@@ -3,26 +3,46 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Astranet Bridge</title>
+  <title>ASTRA Bridge</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; width: 360px; color: #111; background: #fff; }
+    body { font-family: Arial, sans-serif; margin: 0; width: 430px; color: #111; background: #fff; }
     .wrap { padding: 14px; }
-    h1 { font-size: 14px; margin: 0 0 4px; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    h2 { font-size: 12px; margin: 0 0 6px; }
     p { margin: 0 0 10px; font-size: 12px; color: #555; line-height: 1.4; }
     label { display:block; font-size: 11px; margin: 10px 0 4px; color:#333; }
-    input, textarea { width: 100%; box-sizing: border-box; border: 1px solid #d4d4d4; border-radius: 8px; padding: 8px; font-size: 12px; }
-    textarea { min-height: 90px; resize: vertical; }
+    input, textarea, select { width: 100%; box-sizing: border-box; border: 1px solid #d4d4d4; border-radius: 8px; padding: 8px; font-size: 12px; }
+    textarea { min-height: 70px; resize: vertical; }
     .row { display:flex; gap:8px; margin-top:10px; }
     button { flex:1; border:1px solid #111; background:#111; color:#fff; border-radius:8px; padding:8px; font-size:12px; cursor:pointer; }
     button.secondary { background:#fff; color:#111; border-color:#d4d4d4; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .tabs { display:flex; gap:6px; margin:10px 0 12px; }
+    .tabs button { background:#f5f5f5; color:#444; border-color:#e5e5e5; }
+    .tabs button.active { background:#111; color:#fff; border-color:#111; }
+    section[hidden] { display:none; }
     .status { margin-top:10px; font-size:12px; padding:8px; border-radius:8px; background:#f5f5f5; color:#333; white-space:pre-wrap; }
+    .status.good { background:#ecfdf3; color:#166534; }
+    .status.bad { background:#fef2f2; color:#991b1b; }
+    .status.warn { background:#fffbeb; color:#92400e; }
+    .meta { margin-top:10px; border:1px solid #e5e5e5; border-radius:8px; padding:8px; font-size:12px; }
+    .meta div { display:flex; justify-content:space-between; gap:10px; padding:2px 0; }
+    .meta span:first-child { color:#666; }
+    .summary { margin-top:10px; border:1px solid #e5e5e5; border-radius:8px; padding:8px; font-size:12px; }
+    .summary pre { white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:11px; margin:0; max-height:130px; overflow:auto; background:#fafafa; padding:6px; border-radius:6px; }
     .muted { color:#666; font-size:11px; margin-top:8px; }
+    .count { font-size:12px; margin:4px 0 8px; color:#444; }
+    .check { display:flex; align-items:center; gap:6px; font-size:11px; margin:8px 0; }
+    .check input { width:auto; }
+    .diag { max-height:180px; overflow:auto; white-space:pre-wrap; word-break:break-word; font-size:10px; background:#fafafa; border:1px solid #e5e5e5; border-radius:6px; padding:6px; }
+    details { margin-top:10px; font-size:12px; }
+    summary { cursor:pointer; color:#555; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>ASTRA Astranet Bridge</h1>
-    <p>Kirim pesan/tiket dari halaman Astranet yang sedang dibuka ke aplikasi lokal. Tidak mengambil cookie/token.</p>
+    <h1>ASTRA Bridge</h1>
+    <div class="muted" id="extVersion"></div>
 
     <label>App URL</label>
     <input id="appUrl" placeholder="http://localhost:3000" />
@@ -30,20 +50,82 @@
     <label>Bridge Key</label>
     <input id="bridgeKey" placeholder="(dari halaman Astranet Inbox)" />
 
-    <label>Preview / Paste Manual (opsional)</label>
-    <textarea id="manualText" placeholder="Jika auto-read gagal, paste isi pesan di sini lalu kirim."></textarea>
-
-    <div class="row">
-      <button id="readBtn" class="secondary">Baca Halaman</button>
-      <button id="sendBtn">Kirim ke App</button>
-    </div>
-    <div class="row">
-      <button id="pingBtn" class="secondary">Test Koneksi</button>
-      <button id="saveBtn" class="secondary">Simpan</button>
+    <div class="tabs">
+      <button id="tabInbox" class="active" type="button">Astranet Inbox</button>
+      <button id="tabNetflow" type="button">NetFlow Analyzer</button>
     </div>
 
-    <div id="status" class="status">Siap.</div>
-    <div class="muted">Gunakan di halaman https://astranet.astra.co.id/* setelah login. Hanya data yang terlihat/Anda pilih yang dikirim.</div>
+    <section id="inboxPanel">
+      <h2>Astranet Inbox Reader</h2>
+      <p>Status halaman: <strong id="pageStatus">Belum diperiksa</strong></p>
+      <p class="count">Jumlah tiket ditemukan: <strong id="ticketCount">-</strong></p>
+
+      <label>Ticket Number</label>
+      <select id="ticketSelect"><option value="">-- Pilih tiket --</option></select>
+
+      <div class="row">
+        <button id="refreshBtn" class="secondary" type="button">Refresh Tickets</button>
+        <button id="openBtn" class="secondary" type="button">Buka Detail Tiket</button>
+      </div>
+      <div class="row">
+        <button id="extractBtn" class="secondary" type="button">Extract Ticket</button>
+        <button id="sendBtn" type="button">Send to Local App</button>
+      </div>
+
+      <div id="ticketMeta" class="meta"></div>
+      <div id="summary" class="summary" hidden></div>
+      <div id="inboxStatus" class="status">Siap.</div>
+
+      <details>
+        <summary>Fallback: paste manual / koneksi / diagnostik</summary>
+        <label class="check"><input id="debugToggle" type="checkbox" /> Aktifkan logging diagnostik DevTools</label>
+        <label>Preview / Paste Manual</label>
+        <textarea id="manualText" placeholder="Jika auto-read gagal, paste isi tiket di sini."></textarea>
+        <div class="row">
+          <button id="pingBtn" class="secondary" type="button">Test Koneksi</button>
+          <button id="saveBtn" class="secondary" type="button">Simpan</button>
+        </div>
+        <div class="row">
+          <button id="diagBtn" class="secondary" type="button">Jalankan Diagnostik</button>
+          <button id="copyDiagBtn" class="secondary" type="button">Salin Diagnostik</button>
+        </div>
+        <pre id="diagOutput" class="diag">Belum ada diagnostik.</pre>
+      </details>
+    </section>
+
+    <section id="netflowPanel" hidden>
+      <h2>NetFlow Analyzer Bridge</h2>
+      <p class="muted">Buka halaman NetFlow Analyzer yang sudah login. Bridge memanggil endpoint yang sama dengan website via sesi browser; tidak mengambil cookie/token.</p>
+
+      <label>Query IP Groups</label>
+      <input id="netflowQuery" placeholder="Contoh: W350" value="W350" />
+
+      <label>Hasil Baca IP Groups</label>
+      <select id="nfGroupSelect"><option value="">-- Baca IP Groups dulu --</option></select>
+
+      <label>Group ID / DeviceID (untuk Resolve IP)</label>
+      <input id="nfGroupId" placeholder="DeviceID dari hasil Baca IP Groups" />
+
+      <label>Group Name</label>
+      <input id="nfGroupName" placeholder="Nama IP Group lengkap" />
+
+      <div class="row">
+        <button id="nfDetectBtn" class="secondary" type="button">Cek Halaman</button>
+        <button id="nfStatusBtn" class="secondary" type="button">Kirim Status</button>
+        <button id="nfGroupsBtn" class="secondary" type="button">Baca IP Groups</button>
+      </div>
+      <div class="row">
+        <button id="nfGroupsSendBtn" type="button">Kirim IP Groups</button>
+        <button id="nfResolveBtn" class="secondary" type="button">Baca Resolve IP</button>
+      </div>
+      <div class="row">
+        <button id="nfResolveSendBtn" type="button">Kirim Resolve IP</button>
+      </div>
+
+      <div id="nfStatus" class="status">Status NetFlow: siap.</div>
+    </section>
+
+    <div class="muted">Hanya membaca data yang Anda pilih. Tidak mengambil cookie/token dan tidak mengubah status tiket/perangkat.</div>
   </div>
   <script src="popup.js"></script>
 </body>

@@ -18,6 +18,7 @@ import {
   ClipboardList,
   History,
   Inbox,
+  Network,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ const NAV: NavItem[] = [
   { href: "/documents", label: "Riwayat Dokumen", icon: Files },
   { href: "/assets", label: "Pencarian Aset", icon: Search },
   { href: "/astranet-inbox", label: "Astranet Inbox", icon: Inbox },
+  { href: "/netflow-analyzer", label: "NetFlow Analyzer", icon: Network },
   { href: "/signatures", label: "Tanda Tangan", icon: PenLine, admin: true },
   { href: "/import", label: "Import Data", icon: UploadCloud, admin: true },
   { href: "/audit", label: "Audit Log", icon: ClipboardList, admin: true },

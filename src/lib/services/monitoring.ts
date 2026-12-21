@@ -124,7 +124,7 @@ export function buildDraftFromMessage(messageId: number): { draft: MonitoringDra
   if (!extracted) throw new AppError("Gagal mengekstrak pesan", 422, "extract_failed");
   const match = matchAssetForTag(extracted.tagId);
   const asset = match.asset;
-  const serialNumber = clean(extracted.serial) || toStr(asset?.full_serial_number) || toStr(asset?.serial_number) || "";
+  const serialNumber = toStr(asset?.full_serial_number) || toStr(asset?.serial_number) || "";
   const draft: MonitoringDraft = {
     messageId,
     referenceTicket: extracted.referenceTicket || "",
@@ -132,7 +132,7 @@ export function buildDraftFromMessage(messageId: number): { draft: MonitoringDra
     deviceProblem: extracted.deviceProblem || "",
     tagId: extracted.tagId || (asset?.tag_id ?? "") || "",
     serialNumber,
-    userName: extracted.userHint || toStr(asset?.email) || "",
+    userName: "",
     fsUpdate: extracted.fsUpdateHint || "",
     note: extracted.note || "",
   };

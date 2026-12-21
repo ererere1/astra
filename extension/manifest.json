@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "ASTRA Astranet Inbox Bridge",
-  "version": "0.1.0",
-  "description": "Membaca pesan inbox Astranet yang dipilih user dan mengirimnya ke aplikasi ASTRA Asset Delivery lokal (tanpa mengambil cookie/token).",
-  "permissions": ["storage", "activeTab", "scripting"],
+  "name": "ASTRA Astranet & NetFlow Bridge",
+  "version": "0.4.2",
+  "description": "Membaca tiket Astranet dan data NetFlow Analyzer melalui sesi browser yang sudah login, lalu mengirimnya ke aplikasi ASTRA Asset Delivery lokal (tanpa mengambil cookie/token).",
+  "permissions": ["storage", "activeTab", "tabs", "scripting", "webNavigation"],
   "host_permissions": [
     "https://astranet.astra.co.id/*",
+    "https://a000s-drnfa01.corp.ai.astra.co.id:8061/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
   ],
@@ -19,8 +20,17 @@
   "content_scripts": [
     {
       "matches": ["https://astranet.astra.co.id/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
+      "js": ["reader-core.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": ["https://a000s-drnfa01.corp.ai.astra.co.id:8061/*"],
+      "js": ["netflow-api.js", "netflow-reader-core.js", "netflow-content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
     }
   ]
 }

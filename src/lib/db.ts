@@ -37,13 +37,29 @@ export function getDb(): DatabaseSync {
   db.exec("PRAGMA journal_mode = WAL");
   db.exec("PRAGMA busy_timeout = 10000");
   db.exec("PRAGMA foreign_keys = ON");
+  const tableExists = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'astranet_messages'").get();
+  if (tableExists) {
+    const columns = new Set(db.prepare("PRAGMA table_info(astranet_messages)").all().map((row: any) => String(row.name)));
+    const additions: Record<string, string> = {
+      detail_data: "TEXT",
+      inbox_meta: "TEXT",
+      request_type: "TEXT",
+      requester: "TEXT",
+      ticket_number: "TEXT",
+      ticket_date: "TEXT",
+      step_status: "TEXT",
+    };
+    for (const [name, type] of Object.entries(additions)) {
+      if (!columns.has(name)) db.exec(`ALTER TABLE astranet_messages ADD COLUMN ${name} ${type}`);
+    }
+  }
   db.exec(schemaSql());
   globalWithDb.__astraDb = db;
   return db;
 }
 
 export function nowIso(): string {
-  return new Date().toISOString().replace("T", " ").slice(0, 19);
+  return new Date().toISOString();
 }
 
 export function toStr(v: unknown): string | null {

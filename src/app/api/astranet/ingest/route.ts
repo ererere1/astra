@@ -42,7 +42,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Kunci bridge tidak valid" }, { status: 401 });
     }
 
-    const body = (await req.json().catch(() => ({}))) as { source?: string; messages?: Array<{ externalMessageId?: string; subject?: string; sender?: string; receivedAt?: string; rawMessage: string }>; autoExtract?: boolean };
+    const body = (await req.json().catch(() => ({}))) as { source?: string; messages?: Array<{ externalMessageId?: string; subject?: string; sender?: string; receivedAt?: string; rawMessage: string; detail?: any; inboxMeta?: any }>; autoExtract?: boolean };
     const messages = Array.isArray(body.messages) ? body.messages : [];
     if (messages.length === 0) return NextResponse.json({ error: "messages wajib diisi" }, { status: 400 });
     if (messages.length > 100) return NextResponse.json({ error: "Maksimal 100 pesan per request" }, { status: 400 });
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
         try { extractAndStoreMessage(item.id, null); extractedCount++; } catch { /* keep */ }
       }
     }
-    audit(null, "astranet.bridge.ingest", "astranet_message", null, { source: body.source || "chrome-extension", received: messages.length, inserted: result.inserted, duplicates: result.duplicates, failed: result.failed });
+    audit(null, "astranet.bridge.ingest", "astranet_message", null, { source: body.source || "chrome-extension", received: messages.length, inserted: result.inserted, updated: result.updated, duplicates: result.duplicates, failed: result.failed });
 
     const res = NextResponse.json({ ok: true, ...result, extractedCount });
     if (origin) {

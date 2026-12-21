@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const user = requireApiUser(req);
-    const body = (await req.json().catch(() => ({}))) as { messages?: Array<{ externalMessageId?: string; subject?: string; sender?: string; receivedAt?: string; rawMessage: string }>; autoExtract?: boolean };
+    const body = (await req.json().catch(() => ({}))) as { messages?: Array<{ externalMessageId?: string; subject?: string; sender?: string; receivedAt?: string; rawMessage: string; detail?: any; inboxMeta?: any }>; autoExtract?: boolean };
     const messages = Array.isArray(body.messages) ? body.messages : [];
     if (messages.length === 0) return Response.json({ error: "messages wajib diisi" }, { status: 400 });
     const result = ingestAstranetMessages(messages.slice(0, 200), user);
